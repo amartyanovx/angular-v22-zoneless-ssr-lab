@@ -59,6 +59,29 @@ The SSR runtime validates the `Host` header, so `security.allowedHosts` in `angu
 
 `npm run test:ssr` builds the app and runs `tests/ssr.test.mjs`, which imports the compiled server handler and asserts the server-rendered profile page with Supertest.
 
+## Baseline
+
+Measured on 2026-11-26 against the production build: Angular 22.3.0, Node 26.13.0, npm 12.2.1, Lighthouse 13.6.0 (headless Chrome 158, default mobile emulation with simulated throttling), Windows 10 x64.
+
+| Metric | Value |
+| --- | --- |
+| Build: initial browser total (raw / estimated transfer) | 245.64 kB / 69.39 kB |
+| Build: initial JS (`main`) | 245.16 kB |
+| Build: global styles | 485 B |
+| Build: `dist/browser` total | 265 KB |
+| Build: `dist/server` total | 1,571 KB |
+| TTFB: cold request | 35.5 ms |
+| TTFB: median of 5 warm requests | 1.3 ms |
+| Lighthouse performance | 100 (3 of 3 runs) |
+| Lighthouse accessibility | 100 (3 of 3 runs) |
+| Hydration errors (console errors + page errors) | 0 |
+| Unit tests | 9 of 9 passed |
+| SSR form fields present in HTML | 5 of 5 |
+| `zone.js` | absent (`npm ls zone.js` empty, 0 references in browser bundle) |
+| `provideZoneChangeDetection` | absent from all sources |
+
+Method: `npm ci && npm run build`, then `npm run serve:ssr` on `localhost:4000`. TTFB was measured with `curl -w '%{time_starttransfer}'` (one cold request, then 5 warm requests). Lighthouse was run three times with `--only-categories=performance,accessibility`; all runs scored 100/100. Hydration was checked in headless Chrome by loading the SSR page, confirming a single `app-root`/`form` and 5 form controls, then exercising async validation and submit; the browser console and page error streams stayed empty.
+
 ## Repository rules
 
 See `AGENTS.md`: strict TypeScript, no overridden `OnPush`, and no comments in code.

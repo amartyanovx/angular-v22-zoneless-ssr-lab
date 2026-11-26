@@ -1,0 +1,134 @@
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.profile__header h2 {
+  margin: 0 0 0.35rem;
+}
+
+.profile__header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.profile__layout {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 900px) {
+  .profile__layout {
+    grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+    align-items: start;
+  }
+}
+
+.profile__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field__label {
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.field__hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.field__errors {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--error);
+  font-size: 0.85rem;
+}
+
+.profile__submit {
+  align-self: flex-start;
+  padding: 0.65rem 1.2rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile__submit:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+.summary {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.summary__title {
+  margin: 0 0 0.8rem;
+  font-size: 1.05rem;
+}
+
+.summary__stats {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.summary__stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.summary__stats dt {
+  color: var(--muted);
+}
+
+.summary__stats dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.summary__errors-title {
+  margin: 1.2rem 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.summary__errors {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--error);
+  font-size: 0.85rem;
+}

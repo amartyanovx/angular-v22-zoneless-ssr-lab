@@ -1,0 +1,125 @@
+<section class="profile">
+  <header class="profile__header">
+    <h2>Profile</h2>
+    <p>Five fields with synchronous and asynchronous validation.</p>
+  </header>
+
+  <div class="profile__layout">
+    <form class="profile__form" [formRoot]="profileForm">
+      <div class="field">
+        <label class="field__label" for="fullName">Full name</label>
+        <input
+          id="fullName"
+          type="text"
+          autocomplete="name"
+          [formField]="profileForm.fullName"
+        />
+        @if (showErrors(profileForm.fullName())) {
+          <ul class="field__errors">
+            @for (error of profileForm.fullName().errors(); track $index) {
+              <li>{{ error.message ?? error.kind }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          autocomplete="username"
+          [formField]="profileForm.username"
+        />
+        @if (profileForm.username().pending()) {
+          <p class="field__hint">Checking availability...</p>
+        }
+        @if (showErrors(profileForm.username())) {
+          <ul class="field__errors">
+            @for (error of profileForm.username().errors(); track $index) {
+              <li>{{ error.message ?? error.kind }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" [formField]="profileForm.email" />
+        @if (profileForm.email().pending()) {
+          <p class="field__hint">Checking availability...</p>
+        }
+        @if (showErrors(profileForm.email())) {
+          <ul class="field__errors">
+            @for (error of profileForm.email().errors(); track $index) {
+              <li>{{ error.message ?? error.kind }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="age">Age</label>
+        <input id="age" type="number" [formField]="profileForm.age" />
+        @if (showErrors(profileForm.age())) {
+          <ul class="field__errors">
+            @for (error of profileForm.age().errors(); track $index) {
+              <li>{{ error.message ?? error.kind }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="bio">Bio</label>
+        <textarea id="bio" rows="4" [formField]="profileForm.bio"></textarea>
+        @if (showErrors(profileForm.bio())) {
+          <ul class="field__errors">
+            @for (error of profileForm.bio().errors(); track $index) {
+              <li>{{ error.message ?? error.kind }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <button class="profile__submit" type="submit" [disabled]="profileForm().submitting()">
+        @if (profileForm().submitting()) {
+          Saving...
+        } @else {
+          Save profile
+        }
+      </button>
+    </form>
+
+    <aside class="summary" aria-live="polite">
+      <h2 class="summary__title">Profile summary</h2>
+      <dl class="summary__stats">
+        <div>
+          <dt>Status</dt>
+          <dd data-testid="summary-status">{{ summaryStatus() }}</dd>
+        </div>
+        <div>
+          <dt>Touched</dt>
+          <dd>{{ profileForm().touched() ? 'Yes' : 'No' }}</dd>
+        </div>
+        <div>
+          <dt>Pending checks</dt>
+          <dd>{{ pendingCount() }}</dd>
+        </div>
+        <div>
+          <dt>Submit</dt>
+          <dd data-testid="submit-state">{{ submitLabel() }}</dd>
+        </div>
+      </dl>
+
+      <h3 class="summary__errors-title">Validation errors</h3>
+      <ul class="summary__errors">
+        @for (error of profileForm().errorSummary(); track $index) {
+          <li>{{ error.message ?? error.kind }}</li>
+        } @empty {
+          <li>No validation errors.</li>
+        }
+      </ul>
+    </aside>
+  </div>
+</section>

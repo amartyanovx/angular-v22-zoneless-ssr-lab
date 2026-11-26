@@ -7,6 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:ssr": "ng build && node --test tests/ssr.test.mjs",
     "lint": "oxlint",
     "serve:ssr": "node dist/angular-v22-zoneless-ssr-lab/server/server.mjs"
   },
@@ -34,6 +35,7 @@
     "jsdom": "^31.0.0",
     "oxlint": "^1.95.0",
     "prettier": "^3.8.1",
+    "supertest": "^7.3.2",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"
   }
